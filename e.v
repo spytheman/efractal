@@ -19,6 +19,7 @@ fn esize(level int) int {
 	}
 }
 
+@[direct_array_access]
 fn is_filled(row int, col int, level int) bool {
 	if level == 0 {
 		return true
