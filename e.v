@@ -9,6 +9,7 @@ const pattern = [
 const pheight = pattern.len
 const pwidth = pattern[0].len
 const pdim = int_max(pwidth, pheight)
+const esizes = []int{len: 14, init: esize(index)}
 
 fn esize(level int) int {
 	return if level == 0 {
@@ -22,7 +23,7 @@ fn is_filled(row int, col int, level int) bool {
 	if level == 0 {
 		return true
 	}
-	s1 := esize(level - 1)
+	s1 := esizes[level - 1]
 	prow, pcol := row / s1, col / s1
 	if prow >= pheight || pcol >= pwidth {
 		return false
@@ -34,7 +35,7 @@ fn is_filled(row int, col int, level int) bool {
 }
 
 nesting_level := arguments()[1] or { '3' }.int()
-size := esize(nesting_level)
+size := esizes[nesting_level]
 for row in 0 .. size {
 	for col in 0 .. size {
 		if is_filled(row, col, nesting_level) {
