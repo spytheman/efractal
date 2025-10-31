@@ -35,17 +35,19 @@ fn is_filled(row int, col int, level int) bool {
 	return is_filled(row % s1, col % s1, level - 1)
 }
 
-nesting_level := arguments()[1] or { '3' }.int()
-size := esizes[nesting_level]
-for row in 0 .. size {
-	for col in 0 .. size {
-		if is_filled(row, col, nesting_level) {
-			print(pixel)
-		} else {
-			print(' ')
+fn main() {
+	nesting_level := arguments()[1] or { '3' }.int()
+	size := esizes[nesting_level]
+	for row in 0 .. size {
+		for col in 0 .. size {
+			if is_filled(row, col, nesting_level) {
+				print(pixel)
+			} else {
+				print(' ')
+			}
 		}
+		println('')
 	}
-	println('')
+	dump(nesting_level)
+	dump(size)
 }
-dump(nesting_level)
-dump(size)
